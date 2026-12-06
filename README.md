@@ -490,18 +490,35 @@ Para activar el modo CHIMERE, establecer `model=1` en el script de ejecución (s
 
 El sistema puede procesar emisiones del inventario global **CAMS (Copernicus Atmosphere Monitoring Service)**. La tabla de correspondencia entre sectores CAMS y códigos IPCC es:
 
-| Código CAMS | Descripción | Código IPCC (2019 GL, Vol. 1, Cap. 4) |
-|---|---|---|
-| `ENE` | Generación de energía eléctrica | 1A1 |
-| `RES` | Combustión residencial, comercial y otras | 1A4 |
-| `TRO` | Transporte carretero | 1A3b |
-| `TNR` | Transporte no carretero | 1A3 |
-| `FEF` | Emisiones fugitivas de combustibles sólidos | 1B |
-| `IND` | Industria (combustión + procesos) | 1A2 y 2 |
-| `AGS` | Suelos agrícolas (sin quemas) | 3C |
-| `AGL` | Ganado agrícola | 3A |
-| `SHP` | Navegación marítima | 1A3d |
-| `SWD` | Residuos sólidos y aguas residuales | 4 |
+| Posición | Código CAMS | Descripción | Código IPCC (2019 GL, Vol. 1, Cap. 4) |
+|---|---|---|---|
+| 1 | `AGL` | Agriculture_livestock | 3A |
+| 2 | `AGS` | Agricultural_soils (without fires) | 3C |
+| 3 | `AWB` | Agricultural waste burning | 3C1 |
+| 4 | `COM` | Commercial buildings | 1A4a |
+| 5 | `TOT` | Total_emissions | 1A1 |
+| 6 | `FEF` | Fugitive_emissions_from_fuels | 1B2a |
+| 7 | `IND` | Industrial_process (Energy consumption of manufacture industry+ process) | 1A2 |
+| 8 | `NAT` | Natural emissions | 9999 |
+| 9 | `REF` | Refineries | 1A2 |
+| 10 | `RES` | Residential_commercial_and_other_combustion | 1A4 |
+| 11 | `SHP` | Navigation | 1A3d |
+| 12 | `SLV` | Solvents | 2D3 |
+| 13 | `SWD` | Solid_waste_and_waste_water | 4 |
+| 14 | `TNR` | Non-road_transportation | 1A4 |
+| 15 | `TRO` | Road_transportation | 1A3b |
+| 16 | `WFR` | Wildfires | 4A1b |
+| 17 | `ENE` | Power_generation | 1A1 |
+
+Las descripciones son las de la constante `cname_CAMS` de `Sources/master_mod.F90`, que se escriben como atributo de las variables NetCDF.
+
+**Cambios respecto a la clasificación de 16 categorías:**
+
+- `Mannual` ahora calcula `TOT`.
+- `Panual` escribe todas las categorías con emisión.
+- `ENE` pasa a la posición 17 en móviles y puntuales.
+- `TOT` pasa de la posición 10 a la 5 en puntuales.
+- Los atributos NetCDF cambian: `WRF` se renombra a `WFR` y el código IPCC de `TOT` pasa a 1A1.
 
 ---
 
