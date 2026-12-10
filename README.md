@@ -374,6 +374,21 @@ wrfchemi_d01_radm2_cdjuarez_2016-04-30_00:00:00
 wrfchemi_d01_radm2_mexicali_2016-04-30_00:00:00
 ```
 
+### Emisiones anuales en NetCDF (`Aanual.exe`, `Mannual.exe`, `Panual.exe`)
+
+Los programas `areaanual.F90`, `movil_anual.F90` y `f_anual.F90` guardan las emisiones anuales por contaminante en la malla de 9 km, en archivos NetCDF para el año 2016:
+`MEX_AREA_9km_2016_*.nc`, `MEX_MOBILE_9km_2016_*.nc` y `MEX_POINT_9km_2016_*.nc`.
+
+| Programa | Archivo de entrada | Unidades de entrada | Factor de conversión | Unidades de salida |
+|---|---|---|---|---|
+| `Aanual.exe` | `A*_2016.csv` (`tmp[area]`) | g año-1 por celda | 3.17098E-11 / área de celda | kg m-2 s-1 |
+| `Mannual.exe` | `M_*.csv` (`tmp[area]`) | g año-1 por celda | 3.17098E-11 / área de celda | kg m-2 s-1 |
+| `Panual.exe` | `01_datos/emis/punt/puntual.csv` | Mg año-1 por fuente | 3.17098E-05 / área de celda | kg m-2 s-1 |
+
+El factor 3.17098E-11 es 10^-3 / (365 x 86400) (g año-1 a kg s-1) y 3.17098E-05 es 10^3 / (365 x 86400) (Mg año-1 a kg s-1). El área de la celda es el cuadrado de la resolución de la malla (9000 m en `mexico9`).
+
+Para comprobar un total anual a partir de un NetCDF: suma del flujo en todas las celdas x área de celda (m2) x 31 536 000 s, que debe coincidir con el total del CSV de entrada en kg. Las fuentes fuera del dominio no se incluyen en el NetCDF.
+
 ---
 
 ## Ejecución

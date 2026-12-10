@@ -518,7 +518,7 @@ call check( nf90_put_att(ncid, id_utmz, "coordinates", "lon lat" ) )
      suma=0.0
         do l=1,ncams
             suma(l)=suma(l)+emis(m,k,l)
-            eft(i,j,l)=eft(i,j,l)+emis(m,k,l)*3.17098E-05*SUPF1!conversion: kg s-1 m-2
+            eft(i,j,l)=eft(i,j,l)+emis(m,k,l)*3.17098E-11*SUPF1!conversion: g año-1 -> kg s-1 (1e-3/(365*86400)), per m2
         end do  !l
     end do !m
     do l=1,ncams
