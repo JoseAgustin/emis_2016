@@ -389,6 +389,22 @@ El factor 3.17098E-11 es 10^-3 / (365 x 86400) (g año-1 a kg s-1) y 3.17098E-05
 
 Para comprobar un total anual a partir de un NetCDF: suma del flujo en todas las celdas x área de celda (m2) x 31 536 000 s, que debe coincidir con el total del CSV de entrada en kg. Las fuentes fuera del dominio no se incluyen en el NetCDF.
 
+#### Fuentes puntuales fuera de la malla (CO2)
+`f_anual.F90` solo acumula las filas de `puntual.csv` a las que `localiza` asigna `ict > 0` y `jct > 0`; el resto se descarta. La malla `mexico9` cubre lat 14.17 a 33.20 y lon -118.80 a -85.28. Las filas descartadas son casi todas del SCC 2280002020 (embarcaciones marinas), en dos grupos:
+
+- Fuera de la caja lat/lon del dominio: ~4.80 Tg CO2 año-1 (26 603 filas).
+- Dentro de la caja lat/lon, pero en esquinas que la malla curva no cubre: ~3.82 Tg CO2 año-1 (13 737 filas).
+
+| Año | CO2 CSV (Tg año-1) | CO2 NetCDF `CO2_TOT` (Tg año-1) | Pérdida (Tg año-1) | Diferencia NetCDF vs CSV |
+|---|---|---|---|---|
+| 2014 | 267.86 | 259.23 | 8.63 | -3.22 % |
+| 2016 | 298.46 | 289.83 | 8.63 | -2.89 % |
+| 2018 | 298.46 | 289.83 | 8.63 | -2.89 % |
+
+Esas dos pérdidas explican toda la diferencia; el resto (6E-05 Tg) es redondeo. En 2014 se descartan además 4 filas de otros SCC (0.002 Tg CO2), 3 de ellas con longitud positiva. El SCC 2280002020 no tiene CH4, por eso el CH4 puntual del NetCDF coincide con el CSV.
+
+Las variables `UTMx` y `UTMy` de los NetCDF declaran `units = "km"`, pero sus valores están en metros (paso de 9000 entre celdas).
+
 ---
 
 ## Ejecución
